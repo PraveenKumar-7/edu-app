@@ -1,0 +1,28 @@
+<mat-card class="auth-card">
+
+<form [formGroup]="registerForm" (ngSubmit)="submit()"> <!-- ✅ FIX 3 -->
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" formControlName="password">
+
+    <mat-error *ngIf="registerForm.get('password')?.hasError('weakPassword')">
+      Password must contain at least 8 characters,
+      1 uppercase letter, 1 number and 1 special character
+    </mat-error>
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="primary"
+    class="full-width"
+    [disabled]="loading"
+    type="submit">
+
+    <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+    <span *ngIf="!loading">Register</span>
+  </button>
+
+</form>
+
+</mat-card>
